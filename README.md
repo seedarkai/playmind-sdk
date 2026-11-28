@@ -1,12 +1,12 @@
 # Seedark PlayMind SDK
 
-**0.1.0-preview.1 — experimental source preview preparation.** [简体中文](README.zh-CN.md)
+**0.1.0-preview.1 — experimental source preview.** [简体中文](README.zh-CN.md)
 
 PlayMind connects structured gameplay definitions to explicit rule engines, UI projections and optional local-model adapters. The SDK contains source for gameplay execution and integration. No trained PlayMind weights, generated media or hosted account service is included.
 
 ## Current release status
 
-This staging copy is not published. Distribution permission is pending adoption of LICENSE.proposed.txt. package.json remains private and UNLICENSED until that decision. This is not an npm release.
+This source-only preview is distributed under the [Seedark PlayMind SDK Community License](LICENSE). Package metadata remains private solely to prevent accidental npm publication. Obtain the complete repository or the source ZIP from the GitHub release. This is not an npm release.
 
 The expanded source tree has **not been compiled, tested or exercised with a real model**. Two reference examples passed in an earlier candidate tree; those results do not validate this tree. See PUBLIC_STATUS.json. Source availability must not be interpreted as production acceptance.
 
@@ -47,6 +47,6 @@ createPlayMindReferenceApplication requires real host authentication, request ad
 
 ## Licensing and contact
 
-Proposed policy: a licensee with total gross revenue exceeding USD 1,000,000 over the preceding consecutive twelve months must contact Seedark for commercial negotiations. The complete proposed grant and negotiation-period rights are in LICENSE.proposed.txt; they are not adopted in this staging copy. No automatic fee or royalty is specified.
+Under [LICENSE](LICENSE), use, modification and redistribution, including commercial use, are permitted subject to its terms. A licensee whose total gross revenue strictly exceeds USD 1,000,000 over the preceding consecutive twelve months must contact Seedark and enter good-faith commercial negotiations. Permission continues while the contact and negotiation requirements are met. No automatic fee, royalty or predetermined negotiation outcome is imposed. Read the complete license for notices, recipients, contact timing and other terms.
 
 A revenue-restricted community license is **source-available**, not an OSI-approved open-source license. Third-party components retain their own licenses. Public contact: hello@seedark.ai. Copyright 2026 SEEDARK LIMITED.

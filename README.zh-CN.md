@@ -1,12 +1,12 @@
 # Seedark PlayMind SDK
 
-**0.1.0-preview.1 源码预览发布准备版。** [English](README.md)
+**0.1.0-preview.1 实验性源码预览版。** [English](README.md)
 
 SDK 将结构化玩法定义连接到规则执行器、UI 与可选的本地模型接口。当前不包含独立训练的 PlayMind 权重、影视素材或托管账号服务。
 
 ## 当前状态
 
-本目录尚未对外发布。LICENSE.proposed.txt 为待确认的完整许可草案，package.json 保留 private 与 UNLICENSED。当前版本不发布到 npm。
+本预览版按 [Seedark PlayMind SDK 社区许可](LICENSE) 提供源码。package.json 保留 private 仅用于防止意外发布到 npm。请获取完整仓库或 GitHub Release 中的源码 ZIP。当前版本不发布到 npm。
 
 最新源码尚未编译、测试或调用真实模型。旧候选包的两项玩法验证不能作为本版本通过证据。详见 PUBLIC_STATUS.json。
 
@@ -37,8 +37,8 @@ npm run demo
 
 服务工厂只返回 handler/dispose，不自动启动监听。调用者须提供真实鉴权、资源准入、模型标识和角色/区域策略。API.md 与 FOUR_CORE_MIX.md 说明集成边界。
 
-## 拟议许可
+## 社区许可
 
-沿用已确定的门槛：使用主体过去连续 12 个月总营收严格超过 100 万美元时，需联系 Seedark 商务洽谈，不设自动收费或分成。门槛以下的具体授权、再分发和洽谈期间权利见待确认的英文许可草案。
+许可允许依条款免费使用、修改、商用和再分发。使用主体过去连续 12 个月总营收严格超过 100 万美元时，须联系 Seedark 并善意进行商务洽谈；遵守联系和洽谈要求期间可继续使用，不设自动收费、分成或预定洽谈结果。具体通知期限、再分发、终止与其他条款以完整英文 LICENSE 为准。
 
 保留营收限制时，本项目应称为源码开放/社区商业许可，不称为 Apache-2.0 或 OSI 标准开源。第三方组件沿用原许可。联系邮箱：hello@seedark.ai。

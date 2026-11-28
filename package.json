@@ -3,7 +3,7 @@
   "version": "0.1.0-preview.1",
   "private": true,
   "description": "Seedark PlayMind gameplay interaction SDK: experimental source preview",
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -47,5 +47,13 @@
   "devDependencies": {
     "typescript": "5.8.2",
     "@types/node": "22.13.14"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/seedarkai/playmind-sdk.git"
+  },
+  "homepage": "https://github.com/seedarkai/playmind-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/seedarkai/playmind-sdk/issues"
   }
 }
