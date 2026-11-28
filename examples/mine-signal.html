@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seedark / 信号测绘</title>
+<style>
+:root{--bg:#151b19;--panel:#212b25;--ink:#eee9d9;--muted:#b5baaa;--accent:#e8ba60;--edge:#4b574b}*{box-sizing:border-box}body{margin:0;padding:32px 18px;background:radial-gradient(ellipse at 80% 0,#3d4b30,transparent 60%),repeating-linear-gradient(0deg,#ffffff02 0 1px,transparent 1px 30px),var(--bg);color:var(--ink);font-family:Georgia,"Noto Serif SC",serif}main{max-width:960px;margin:auto}.tag,footer{font:12px/1.8 monospace;letter-spacing:.12em;color:var(--accent)}h1{font-size:clamp(34px,6vw,66px);margin:16px 0}header p{line-height:1.8;color:var(--muted);max-width:700px}.layout{display:grid;grid-template-columns:1.3fr .7fr;gap:32px;margin-top:28px}.panel{border-top:1px solid var(--edge);padding-top:18px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button,input,select{padding:10px;font:inherit;background:#28332b;border:1px solid var(--edge);color:var(--ink);border-radius:4px}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button[aria-pressed=true]{background:var(--accent);color:#1b221c;border-color:var(--accent)}input{width:140px;min-width:0;flex:1}#board{display:grid;gap:6px;margin-top:18px}#board button{aspect-ratio:1;padding:0;font:bold clamp(20px,4vw,32px) monospace;border-bottom:4px solid #101610;background:#3b4b3a}#board button:disabled{opacity:1}#board button.revealed{background:#222d24;border-color:#29382a;color:#e8ba60}#board button.flagged{color:#f0c35a}#board button.exploded{background:#a9462f;color:#fff}#status{min-height:28px;font:14px/1.8 monospace}#message{color:var(--accent);min-height:48px;line-height:1.7}h2{font-size:24px}ol{padding-left:22px;line-height:2}small{color:var(--muted);line-height:1.9;display:block}footer{border-top:1px solid var(--edge);padding-top:18px;margin-top:32px;letter-spacing:0}@media(max-width:660px){.layout{grid-template-columns:1fr}body{padding-top:22px}}@media(prefers-reduced-motion:no-preference){header{animation:enter .45s ease}@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style>
+<main><header><div class="tag">SEEDARK / G02-03 / REFERENCE LAB</div><h1>读懂地表之下。</h1><p>沿用原玩法库的信号扫雷。每一个数字都是相邻八格的线索，不是随机点亮的装饰。首击安全，但不会承诺整局都能无猜测解出。</p></header>
+<div class="layout"><section class="panel"><div class="toolbar"><select id="chapter" aria-label="棋盘规格"><option value="0">5 × 5 / 4 雷</option><option value="1">5 × 6 / 5 雷</option><option value="2">6 × 6 / 7 雷</option><option value="3">6 × 7 / 9 雷</option></select><input id="seed" type="number" min="-2147483648" max="2147483647" step="1" value="20261018" aria-label="整数种子"><button id="generate">生成参考局</button></div>
+<div id="status" role="status" aria-live="polite">需要已构建的独立候选运行时。</div><div id="board" aria-label="信号扫雷棋盘"></div>
+<div class="toolbar"><button id="reveal" aria-pressed="true">揭开模式</button><button id="flag" aria-pressed="false">标旗模式</button><button id="pause">暂停</button><button id="restart">重开</button></div><div class="toolbar"><button id="save">保存本机进度</button><button id="restore">恢复进度</button></div><div id="message" role="status"></div></section>
+<aside class="panel"><h2>先判断，再揭开。</h2><ol><li>数字表示周围八格的雷数。</li><li>切换标旗模式，点击格子标记或取消。</li><li>首个实际揭开的格子不会爆雷。</li><li>空白区域自动展开，但不会揭开标旗格。</li><li>揭开所有安全格即胜利，误触雷即失败。</li></ol><small>鼠标右键可直接标旗，触屏使用模式按钮，不依赖长按。首击只保护这一格，不保证它周围也没有雷。标旗不消耗揭开次数。</small><p><small>本地页面持有棋盘数据，不能用于证明防作弊。玩家快照不会给未揭开格子输出雷位或数字，但本地存档包含原始布局。</small></p></aside></div>
+<footer>PRIVATE CANDIDATE · PROCEDURAL REFERENCE · NO MODEL CALL · NO REWARDS<br>未构建验证、未真机验收、未接入正式 App；本页需要新的候选包编译输出。</footer></main>
+<script>var exports = {};</script><script src="../dist/playmind/mine-signal-runtime.js"></script>
+<script>
+(() => {
+  const api=exports, byId=id=>document.getElementById(id), key='seedark-reference-G02-03-save-v1';
+  let session=null, mode='reveal'; const tell=text=>{byId('message').textContent=text;};
+  function paint(){
+    if(!session)return;
+    const state=session.snapshot(), ui=api.playMindMineSignalUi(state,mode);
+    byId('status').textContent=`${({playing:'测绘中',paused:'已暂停',won:'区域已清理',lost:'挑战结束'})[state.phase]} · 安全 ${state.safeRevealed}/${state.safeTarget} · 余旗 ${state.remainingFlags} · 揭开 ${state.moves}/${state.moveBudget}`;
+    byId('board').style.gridTemplateColumns=`repeat(${state.width},1fr)`;
+    byId('board').replaceChildren(...ui.cells.map(cell=>{
+      const b=document.createElement('button'); b.className=cell.status;
+      b.textContent=cell.status==='flagged'?'F':cell.status==='exploded'?'X':cell.status==='revealed'?(cell.clue||''):'·';
+      b.setAttribute('aria-label',`第 ${cell.row+1} 行第 ${cell.column+1} 列，${cell.status==='covered'?'未揭开':cell.status==='flagged'?'已标旗':cell.status==='exploded'?'触雷':`周围 ${cell.clue} 雷`}`);
+      b.disabled=!cell.enabled; b.onclick=()=>act(cell.action);
+      b.oncontextmenu=event=>{event.preventDefault();act({type:'flag',row:cell.row,column:cell.column});};return b;
+    }));
+    byId('reveal').setAttribute('aria-pressed',String(mode==='reveal'));byId('flag').setAttribute('aria-pressed',String(mode==='flag'));
+    byId('pause').textContent=state.phase==='paused'?'继续':'暂停';
+    byId('pause').disabled=state.phase==='won'||state.phase==='lost';
+  }
+  function act(action){if(!session)return;try{const result=session.dispatch(action);tell(result.accepted?'':`操作未生效：${result.reason}`);paint();}catch(error){tell(String(error.message||error));}}
+  function generate(){try{session=new api.PlayMindMineSignalSession(api.generatePlayMindMineSignalLayout(Number(byId('seed').value),Number(byId('chapter').value)));mode='reveal';tell('程序化参考局已创建，没有调用模型，也未证明无需猜测。');paint();}catch(error){tell(String(error.message||error));}}
+  if(typeof api.PlayMindMineSignalSession!=='function'){tell('尚无新的编译输出，获准构建后才能使用本页。');for(const b of document.querySelectorAll('button'))b.disabled=true;return;}
+  byId('generate').onclick=generate;
+  byId('reveal').onclick=()=>{mode='reveal';paint();};byId('flag').onclick=()=>{mode='flag';paint();};
+  byId('pause').onclick=()=>act({type:session.snapshot().phase==='paused'?'resume':'pause'});byId('restart').onclick=()=>act({type:'restart'});
+  byId('save').onclick=()=>{try{localStorage.setItem(key,JSON.stringify(session.save()));tell('已保存本地进度；此存档包含布局，不能作为防作弊或奖励凭证。');}catch{tell('本地存储不可用，当前对局不受影响。');}};
+  byId('restore').onclick=()=>{try{const raw=localStorage.getItem(key);if(!raw){tell('没有本地存档。');return;}if(raw.length>262144)throw new Error('存档过大');const restored=api.PlayMindMineSignalSession.restore(JSON.parse(raw));session=restored;tell('已校验布局并重放本地操作，恢复成功。');paint();}catch(error){tell(`恢复失败，保留当前对局：${error.message||error}`);}};
+  generate();
+})();
+</script></html>

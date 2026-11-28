@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seedark · Signal Slide</title>
+<style>
+:root{--ink:#172b37;--paper:#f2eada;--accent:#b44c27;--line:#c9bfad;--muted:#596972}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 10%,#fff7e7,transparent 55%),repeating-linear-gradient(90deg,#0000 0 35px,#182b3605 36px),var(--paper);color:var(--ink);font-family:Georgia,"Noto Serif SC",serif;min-height:100vh;padding:30px 18px}main{max-width:940px;margin:auto}.eyebrow{letter-spacing:.2em;font:12px monospace;color:var(--accent)}h1{font-size:clamp(34px,6vw,62px);margin:14px 0}header p{line-height:1.7;color:var(--muted);max-width:680px}.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;margin-top:26px}.panel{border-top:2px solid var(--ink);padding-top:20px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button,select,input{font:inherit;border:1px solid var(--line);background:#fffaf0;border-radius:6px;padding:10px;color:var(--ink)}button{cursor:pointer;touch-action:manipulation}button:disabled{cursor:default;opacity:.45}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1b6787;outline-offset:3px}#board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px;aspect-ratio:1}#board button{font-size:clamp(24px,5vw,42px);padding:0;border:0;border-bottom:4px solid #beb29c;border-radius:7px;background:#fffaf0}#board button:disabled{opacity:1;color:#76828a;background:#e2dccf}#board button.legal{color:var(--ink);background:#fffdf6}#board button.hint{background:var(--accent);color:white}#board button.blank{visibility:hidden}#target{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:190px}#target span{background:#e0d7c6;text-align:center;padding:8px;font:16px monospace}#status{font-weight:bold;min-height:30px}#message{color:var(--accent);line-height:1.6;min-height:42px}small{display:block;color:var(--muted);line-height:1.7}input{min-width:0;flex:1;width:120px}label{display:flex;gap:8px;align-items:center}h2{font-size:22px}ol{padding-left:22px;line-height:1.9}footer{margin-top:32px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font:12px/1.7 monospace}@media(max-width:650px){.layout{grid-template-columns:1fr;gap:24px}body{padding-top:22px}#target{max-width:170px}}@media(prefers-reduced-motion:no-preference){main{animation:enter .45s ease-out}@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
+</style>
+<main>
+<header><div class="eyebrow">SEEDARK / G02-01 / REFERENCE LAB</div><h1>重排信号。</h1><p>不是再造一个玩法库。这里把原库中的数字滑块变成有受限布局、操作、目标、暂停和恢复的参考玩法。它不代表模型已生成游戏，也没有进入正式 App。</p></header>
+<div class="layout"><section class="panel">
+<div class="toolbar"><label>目标 <select id="pattern"><option value="0">递增</option><option value="1">蛇形</option><option value="2">螺旋</option></select></label><label>难度 <select id="difficulty"><option value="introductory">入门</option><option value="standard" selected>标准</option><option value="expert">进阶</option></select></label></div>
+<div class="toolbar"><input id="seed" aria-label="关卡种子" value="seedark-signal-01" maxlength="128"><button id="generate">按种子生成</button></div>
+<div id="status" role="status" aria-live="polite">需先构建候选包，才能加载参考运行时。</div><div id="board" aria-label="数字滑块棋盘"></div>
+<div class="toolbar"><button data-action="hint">提示</button><button data-action="undo">撤销</button><button data-action="pause" id="pause">暂停</button><button data-action="restart">重开</button></div>
+<div class="toolbar"><button id="save">保存本机进度</button><button id="restore">恢复本机进度</button></div><div id="message" role="status"></div>
+</section><aside class="panel"><h2>目标图案</h2><div id="target" aria-label="目标布局"></div><h2>规则不是贴图。</h2><ol><li>只能移动空位旁的一个数字。</li><li>数字必须与当前目标逐格一致。</li><li>有效移动消耗步数；最后一步完成仍算胜利。</li><li>提示提供可回放路线，不承诺最优解。</li></ol><small>键盘方向键表示空位移动方向，触屏直接点相邻数字。保存只写此浏览器的独立存档键，存档恢复会重新验证布局并重放操作，不是奖励凭证。</small><p><small id="capabilities">加载中</small></p></aside></div>
+<footer>PRIVATE CANDIDATE · NO MODEL CALL · NO REWARDS · NOT APP-ADMITTED<br>本页仅供独立参考运行时预览；真实触屏及原生一致性尚未验收。</footer>
+</main>
+<!-- This one import-free CommonJS output uses only its isolated exports object. -->
+<script>var exports = {};</script>
+<script src="../dist/playmind/sliding-puzzle-runtime.js"></script>
+<script>
+(() => {
+  const api = exports, byId = id => document.getElementById(id), key = 'seedark-reference-G02-01-save-v1';
+  let session = null;
+  const tell = text => { byId('message').textContent = text; };
+  function paint() {
+    if (!session) return;
+    const state = session.snapshot(), ui = api.playMindSlidingUi(state);
+    byId('status').textContent = `${({playing:'进行中',paused:'已暂停',won:'已完成',lost:'步数已用尽'})[state.phase]} · ${state.moves} / ${state.moveBudget} 步 · ${state.correctTiles} / 15 归位`;
+    byId('board').replaceChildren(...ui.cells.map(cell => {
+      const button = document.createElement('button');
+      button.textContent = cell.tile || ''; button.setAttribute('aria-label', cell.tile ? `数字 ${cell.tile}` : '空位');
+      button.className = !cell.tile ? 'blank' : cell.highlighted ? 'hint' : cell.enabled ? 'legal' : '';
+      button.disabled = !cell.enabled; button.onclick = () => act(cell.action); return button;
+    }));
+    byId('target').replaceChildren(...state.target.map(tile => { const span = document.createElement('span'); span.textContent = tile || ''; return span; }));
+    byId('pause').dataset.action = state.phase === 'paused' ? 'resume' : 'pause';
+    byId('pause').textContent = state.phase === 'paused' ? '继续' : '暂停';
+    for (const button of document.querySelectorAll('[data-action]')) {
+      const action = button.dataset.action;
+      button.disabled = action === 'restart' ? false : action === 'resume' ? false
+        : action === 'undo' ? !state.undoAvailable : state.phase !== 'playing';
+    }
+    byId('capabilities').textContent = '参考操作：相邻点击 / 方向移动 / 提示 / 撤销 / 暂停 / 重开 / 本地恢复。正式模型与 APK 准入未启用。';
+  }
+  function act(action) {
+    if (!session) return;
+    try { const result = session.dispatch(action); tell(result.accepted ? '' : `操作未生效：${result.reason}`); paint(); }
+    catch (error) { tell(String(error.message || error)); }
+  }
+  function generate() {
+    try {
+      const layout = api.generatePlayMindSlidingLayout(byId('seed').value, Number(byId('pattern').value), byId('difficulty').value);
+      session = new api.PlayMindSlidingSession(layout); tell('已按种子生成可回放的参考布局；没有调用模型。'); paint();
+    } catch (error) { tell(String(error.message || error)); }
+  }
+  if (typeof api.PlayMindSlidingSession !== 'function') {
+    tell('尚无已构建的滑块运行时。请在获准构建后，再打开此页面。');
+    for (const button of document.querySelectorAll('button')) button.disabled = true;
+    return;
+  }
+  for (const button of document.querySelectorAll('[data-action]')) button.onclick = () => act({ type: button.dataset.action });
+  byId('generate').onclick = generate;
+  byId('save').onclick = () => { try { localStorage.setItem(key, JSON.stringify(session.save())); tell('已保存到此浏览器。'); } catch { tell('浏览器未允许本地存储，当前对局不受影响。'); } };
+  byId('restore').onclick = () => {
+    try {
+      const saved = localStorage.getItem(key); if (!saved) { tell('此浏览器没有存档。'); return; }
+      if (saved.length > 65536) throw new Error('存档超过大小限制');
+      const restored = api.PlayMindSlidingSession.restore(JSON.parse(saved));
+      session = restored; byId('pattern').value = String(session.snapshot().patternMode);
+      tell('布局和操作重放已通过恢复校验；不代表存档身份可信。'); paint();
+    } catch (error) { tell(`恢复失败，保留当前对局：${error.message || error}`); }
+  };
+  document.addEventListener('keydown', event => {
+    if (event.target.closest('input,select,textarea,button') || event.altKey || event.ctrlKey || event.metaKey) return;
+    const direction = ({ArrowLeft:0,ArrowRight:1,ArrowUp:2,ArrowDown:3})[event.key];
+    if (direction !== undefined) { event.preventDefault(); act({type:'slide',direction}); }
+  });
+  generate();
+})();
+</script>
+</html>
