@@ -1,0 +1,51 @@
+{
+  "name": "@seedark/playmind-sdk",
+  "version": "0.1.0-preview.1",
+  "private": true,
+  "description": "Seedark PlayMind gameplay interaction SDK: experimental source preview",
+  "license": "UNLICENSED",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./reference/server": {
+      "types": "./dist/library/local-reference-entry.d.ts",
+      "require": "./dist/library/local-reference-entry.js",
+      "default": "./dist/library/local-reference-entry.js"
+    },
+    "./reference/browser": {
+      "types": "./dist/library/reference-canvas-entry.d.ts",
+      "require": "./dist/library/reference-canvas-entry.js",
+      "default": "./dist/library/reference-canvas-entry.js"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist",
+    "src",
+    "examples",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md",
+    "PUBLIC_STATUS.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/core.test.mjs",
+    "demo": "node examples/demo.mjs",
+    "verify": "npm run build && npm test && npm run demo",
+    "release:check": "node scripts/release-check.cjs"
+  },
+  "devDependencies": {
+    "typescript": "5.8.2",
+    "@types/node": "22.13.14"
+  }
+}

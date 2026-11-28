@@ -1,0 +1,27 @@
+SEEDARK PLAYMIND SDK COMMUNITY LICENSE — PROPOSED VERSION 1.0
+
+DRAFT FOR OWNER APPROVAL. NOT ADOPTED. THIS FILE CURRENTLY GRANTS NO RIGHTS.
+The following terms would apply only after SEEDARK LIMITED adopts this text as LICENSE in a published SDK release. No review or legal endorsement is asserted.
+
+Copyright (c) 2026 SEEDARK LIMITED.
+
+1. Software and licensee
+"Software" means the Seedark-owned SDK source and documentation distributed with this license. "You" is the individual or legal entity using the Software. For this version, the revenue test applies to that individual or entity's total revenue, not solely revenue attributable to the SDK. No separate affiliate-aggregation rule is added. Do not substitute a nominal entity acting for the actual user to evade the test.
+
+2. Permission
+Subject to these terms, You may use, reproduce, study, modify and redistribute the Software, in source or compiled form, including within commercial products, without a license fee. This includes licensees whose revenue is at or below the threshold and those satisfying the contact/negotiation requirement in section 3. Retain this license and copyright notice in distributed source and an accompanying notice in compiled distributions. Identify modified versions and do not imply endorsement by Seedark. Recipients receive the same direct permission from Seedark subject to these same terms, including their own revenue test. This grant covers only rights Seedark is entitled to grant; no third-party rights, model weights or media rights are supplied.
+
+3. Revenue threshold and commercial negotiations
+If Your total gross revenue for the preceding consecutive twelve months strictly exceeds USD 1,000,000, contact hello@seedark.ai and enter good-faith commercial negotiations with Seedark. If You already exceed the threshold, contact Seedark before commencing commercial use. If You cross it later, contact Seedark within 30 calendar days of becoming aware of the crossing. Use the consistent reporting currency and accounting method of Your financial records; disclose the USD conversion method in the negotiation if applicable. Existing SDK permission continues while You comply with the contact requirement and participate in good-faith negotiations. Crossing the threshold does not by itself impose a fee, royalty, retrospective charge or predetermined negotiation outcome. Any negotiated fee or replacement commercial terms require a separate written agreement accepted by both parties.
+
+4. Restrictions and third-party material
+Do not remove notices, represent this community license as Apache-2.0/OSI-approved open source, or assert rights over Seedark trademarks. Third-party components remain governed by their own licenses and are not relicensed by these terms. Nothing here grants access to Seedark accounts, services, training data, production infrastructure or private materials.
+
+5. Termination
+Permission ends for a material breach that remains uncured for 30 calendar days after written notice from Seedark. Copies previously distributed to recipients who themselves comply with these terms are not automatically terminated by Your breach. Statutory rights and other independently granted licenses are unaffected.
+
+6. No warranty; limitation of liability
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE COPYRIGHT HOLDERS AND CONTRIBUTORS ARE NOT LIABLE FOR CLAIMS, DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE. This does not exclude liability that cannot lawfully be excluded.
+
+7. Separate agreements
+No trademark license, support commitment, uptime guarantee or automatic payment obligation is created. Separate written agreements may grant additional rights. This license applies only where Seedark has the right to grant the stated permissions.
