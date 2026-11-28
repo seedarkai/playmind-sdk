@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const status=JSON.parse(fs.readFileSync(path.join(root,'PUBLIC_STATUS.json'),'utf8'));
+const pkg=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8'));
+const stable=process.argv.includes('--stable');
+const blockers=[];
+if(!status.licenseAdopted||!status.publicDistributionAllowed||!fs.existsSync(path.join(root,'LICENSE'))||pkg.license==='UNLICENSED')blockers.push('SDK distribution license has not been adopted.');
+if(stable&&(!status.stableReleaseReady||status.compilation!=='passed'||status.tests!=='passed'))blockers.push('Stable release validation is incomplete.');
+console.log(JSON.stringify({channel:stable?'stable':'experimental-source-preview',publishable:blockers.length===0,npmPublicationAllowed:status.npmPublicationAllowed,blockers},null,2));
+process.exitCode=blockers.length?2:0;
